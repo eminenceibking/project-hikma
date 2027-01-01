@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09070a">
+<meta name="description" content="A little something made especially for Hikma.">
+<title>For Hikma — from IBKing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09070a;--panel:#160e14;--line:#593044;--rose:#e85d83;--rose2:#a82750;--gold:#e7c69c;--text:#f9edf1;--muted:#b9a6af}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 35%,#2b101e 0,#120b11 42%,#09070a 78%);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.ambient{position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(110px);background:#9b204a;opacity:.18;left:50%;top:35%;transform:translate(-50%,-50%);pointer-events:none;z-index:0}
+main{position:relative;z-index:1}.screen{display:none;min-height:100svh;padding:38px 22px 48px;align-items:center;justify-content:center;flex-direction:column;text-align:center;animation:rise .75s ease both}.screen.active{display:flex}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+h1,h2,.serif{font-family:'Cormorant Garamond',serif;font-weight:400}h1{font-size:clamp(54px,14vw,82px);line-height:.98;margin:0}h2{font-size:clamp(40px,11vw,58px);line-height:1.02;margin:0}.pink{color:#f09ab1;font-style:italic}.gold{color:var(--gold)}.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin:0 0 26px}.copy{max-width:340px;color:var(--muted);font-size:13px;line-height:2;margin:22px auto 30px;font-weight:300}
+.rose{font-size:76px;line-height:1;margin:0 0 28px;filter:drop-shadow(0 0 22px #ed477d88);animation:float 3.5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-11px) rotate(4deg)}}
+.btn{appearance:none;border:0;border-radius:99px;padding:16px 27px;background:linear-gradient(110deg,#811638,#d84d75);color:#fff;font:500 11px 'DM Sans',sans-serif;letter-spacing:1.8px;box-shadow:0 0 28px #b82c5740;cursor:pointer;transition:transform .2s,filter .2s}.btn:active{transform:scale(.97)}.btn:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.tiny{font-size:9px;letter-spacing:2px;color:#8e7b84;margin-top:30px}
+.letter,.form-card{width:min(100%,390px);border:1px solid #70405488;border-radius:22px;background:linear-gradient(145deg,#21121cdd,#100b10f2);box-shadow:0 20px 70px #0006,0 0 45px #a5254a18;text-align:left;padding:26px 22px;margin:25px 0}
+.letter p{font:400 20px/1.55 'Cormorant Garamond',serif;color:#f0dfe5;margin:0 0 15px}.signature{text-align:right;color:var(--gold);font:italic 24px 'Cormorant Garamond',serif;margin-top:22px}
+.answers{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:10px}.yes{background:linear-gradient(110deg,#a91e4a,#e85d83)}.no{background:#21151d;border:1px solid #674054;box-shadow:none;color:#e8d8df}
+.form-card{text-align:center}.form-card h2{font-size:35px}.form-card p{font-size:12px;line-height:1.8;color:var(--muted);margin:12px 0 20px}
+textarea{display:block;width:100%;min-height:155px;resize:vertical;border:1px solid #684052;border-radius:14px;background:#0b080b;color:#fff;padding:15px;font:14px/1.7 'DM Sans',sans-serif;outline:none}textarea::placeholder{color:#82717a}textarea:focus{border-color:var(--rose);box-shadow:0 0 18px #d7477040}
+.form-card .btn{width:100%;margin-top:15px}.status{min-height:20px;margin-top:13px;font-size:12px;line-height:1.6;color:#f0b6c7}.quiet{border:0;background:none;color:#a996a0;font:12px 'DM Sans',sans-serif;padding:14px;cursor:pointer}
+#introLoader{position:fixed;inset:0;z-index:10;background:#09070a;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .9s ease}.loader-inner{animation:loaderIn 1.8s ease both}.loader-rose{font-size:82px;filter:drop-shadow(0 0 28px #ed477d99);animation:float 3s infinite}.loader-title{font:400 clamp(58px,15vw,82px)/1 'Cormorant Garamond',serif;margin:18px 0}.loader-title span{color:#f09ab1;font-style:italic}.loader-sub{font-size:12px;color:var(--muted);margin:18px 0 28px}.loader-label{font-size:9px;letter-spacing:5px;color:var(--gold);margin-top:22px}
+.heart{font-size:65px;color:#f06a8c;filter:drop-shadow(0 0 18px #f06a8c88);animation:beat 1s infinite}@keyframes beat{50%{transform:scale(1.15)}}
+@media(min-width:700px){.screen{max-width:560px;margin:auto}.copy{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas><div class="ambient" aria-hidden="true"></div>
+<div id="introLoader"><div class="loader-inner"><div class="loader-rose">🌹</div><p class="loader-label">A MOMENT MADE FOR YOU</p><div class="loader-title">For <span>Hikma.</span></div><p class="loader-sub">Something from my heart, just for you.</p><button class="btn" id="enterBtn">ENTER YOUR SURPRISE →</button></div></div>
+<main>
+<section class="screen active" id="welcome"><p class="eyebrow">A little something for you</p><div class="rose">🌹</div><h1>Hey,<br><span class="pink">Hikma.</span></h1><p class="copy">You already know you mean a lot to me. I made this little space because there's something I'd love for us to make official.</p><button class="btn" data-next="invitation">OPEN YOUR SURPRISE ↗</button><p class="tiny">MADE WITH LOVE · JUST FOR YOU</p></section>
+<section class="screen" id="invitation"><p class="eyebrow">A moment for us</p><div class="rose">💌</div><h2>Just one little<br><span class="pink">thing...</span></h2><p class="copy">Take your time. I hope this makes you smile as much as you make me smile.</p><button class="btn" data-next="letter">I'M LISTENING ❤️</button></section>
+<section class="screen" id="letter"><p class="eyebrow">A little from my heart</p><h2>Dear <span class="pink">Hikma,</span></h2><div class="letter"><p>Sometimes I wish words could explain everything I feel. Some feelings are simply bigger than the words we have for them.</p><p>You mean a lot to me. What we share matters, and I don't want to keep wondering what it could become when I'd love to give it a real chance.</p><p>I know neither of us is perfect, and life won't always be easy. But I'd love to keep choosing you, learning with you, laughing with you and building something genuine together.</p><p>So, there's one question I've wanted to ask you...</p><div class="signature">With love, IBKing ❤️</div></div><button class="btn" data-next="proposal">ASK ME THE QUESTION →</button></section>
+<section class="screen" id="proposal"><p class="eyebrow">The question I've been waiting to ask</p><div class="rose">🌹</div><h1>Hikma,<br><span class="pink">will you be</span><br>my girlfriend?</h1><p class="copy">I want us to make this official. No pressure, no perfect promises — just two people choosing to give something meaningful a chance.</p><div class="answers"><button class="btn yes" id="yesBtn">YES! ❤️</button><button class="btn no" id="noBtn">NO</button></div><p class="tiny">YOUR ANSWER MATTERS. ALWAYS.</p></section>
+<section class="screen" id="yesForm"><p class="eyebrow">A little more from your heart</p><div class="heart">♥</div><h2>You made me<br><span class="pink">smile, Hikma.</span></h2><p class="copy">I'd love to hear what you've honestly felt about me and what the thought of us means to you. Say it in your own words.</p><div class="form-card"><h2 class="pink">Tell me how you feel.</h2><p>Write whatever is on your mind. Your message will be sent privately to IBKing.</p><form id="yesFormEl"><textarea name="Message" required minlength="2" maxlength="5000" placeholder="Dear IBKing..."></textarea><input type="hidden" name="_subject" value="Hikma said YES — her message to IBKing"><input type="hidden" name="Response" value="YES"><input type="hidden" name="From" value="Hikma"><button class="btn" type="submit" id="yesSend">SEND MY MESSAGE ❤️</button><div class="status" id="yesStatus" role="status" aria-live="polite"></div></form></div></section>
+<section class="screen" id="noForm"><p class="eyebrow">Thank you for being honest</p><div class="rose">🌷</div><h2>It's okay,<br><span class="pink">Hikma.</span></h2><p class="copy">I respect your answer. If you're comfortable, I'd appreciate understanding how you feel. You don't owe me an explanation, but I'll listen if you'd like to share one.</p><div class="form-card"><h2 class="pink">Can I understand?</h2><p>Is it the timing, something you're unsure about, or something else? Be as honest as you want.</p><form id="noFormEl"><textarea name="Message" required minlength="2" maxlength="5000" placeholder="I said no because..."></textarea><input type="hidden" name="_subject" value="Hikma said NO — her explanation to IBKing"><input type="hidden" name="Response" value="NO"><input type="hidden" name="From" value="Hikma"><button class="btn" type="submit" id="noSend">SEND MY RESPONSE</button><div class="status" id="noStatus" role="status" aria-live="polite"></div></form><button class="quiet" id="skipNo">I'd rather not explain</button></div></section>
+<section class="screen" id="yesThanks"><p class="eyebrow">A new chapter</p><div class="heart">♥</div><h1>Here's to<br><span class="pink">us, Hikma.</span></h1><p class="copy">Thank you for sharing your heart with me. Here's to honest conversations, little joys and making beautiful memories — one day at a time.</p><p class="serif gold" style="font-size:25px;font-style:italic">With love, IBKing. ❤️</p></section>
+<section class="screen" id="noThanks"><p class="eyebrow">Thank you for sharing</p><div class="rose">🤍</div><h2>Your feelings<br><span class="pink">matter.</span></h2><p class="copy">Thank you for being honest with me, Hikma. I respect your feelings and appreciate you taking the time to share them.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+$('enterBtn').addEventListener('click',()=>{const loader=$('introLoader');loader.style.opacity='0';setTimeout(()=>{loader.style.display='none';show('welcome');},900);});
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.next)));
+$('yesBtn').addEventListener('click',()=>show('yesForm'));
+$('noBtn').addEventListener('click',()=>show('noForm'));
+$('skipNo').addEventListener('click',()=>show('noThanks'));
+async function submitForm(form,statusId,buttonId,nextScreen){
+ const status=$(statusId),button=$(buttonId);
+ button.disabled=true;button.textContent='SENDING...';status.textContent='Sending your message securely...';
+ try{
+  const response=await fetch('https://formsubmit.co/ajax/lordibking@gmail.com',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
+  const result=await response.json();
+  if(!response.ok || result.success!== 'true' && result.success!==true) throw new Error('Submission was not confirmed');
+  show(nextScreen);
+ }catch(err){status.textContent='We could not confirm delivery. Please check your connection and try again.';button.disabled=false;button.textContent='TRY AGAIN';}
+}
+$('yesFormEl').addEventListener('submit',e=>{e.preventDefault();submitForm(e.currentTarget,'yesStatus','yesSend','yesThanks');});
+$('noFormEl').addEventListener('submit',e=>{e.preventDefault();submitForm(e.currentTarget,'noStatus','noSend','noThanks');});
+const canvas=$('stars'),ctx=canvas.getContext('2d');let dots=[];
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(dpr,0,0,dpr,0,0);dots=Array.from({length:Math.min(65,Math.floor(innerWidth/6))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,v:Math.random()*.25+.05,a:Math.random()*.5+.15}));}
+function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const p of dots){p.y-=p.v;if(p.y<0){p.y=innerHeight;p.x=Math.random()*innerWidth;}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(241,153,181,'+p.a+')';ctx.fill();}requestAnimationFrame(animate);}
+addEventListener('resize',resize);resize();animate();
+</script>
+</body>
+</html>
